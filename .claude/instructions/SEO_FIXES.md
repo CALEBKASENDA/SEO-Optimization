@@ -16,6 +16,8 @@ Before editing:
 
 If no audit finding supports a proposed change, do not make it.
 
+Before the first edit, show the user a short plan listing each finding ID, the files you intend to change, and whether approval is required. Then wait for confirmation, unless the user has already approved that exact batch.
+
 ## 2. Minimal-change principle
 
 - Make the smallest change that correctly resolves the issue.

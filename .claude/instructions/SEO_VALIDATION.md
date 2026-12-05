@@ -52,6 +52,16 @@ For representative affected pages, inspect:
 
 Check rendered HTML where possible, not only source templates. State when only source-level inspection was possible.
 
+The bundled scanner gives a repeatable before/after comparison:
+
+```bash
+# before your changes (or from the audit), and again after
+python3 .claude/scripts/seo_scan.py <build-folder> --format json > <scratch-dir>/scan-before.json
+python3 .claude/scripts/seo_scan.py <build-folder> --format json > <scratch-dir>/scan-after.json
+```
+
+Compare the two runs for the pages you changed and for a sample of pages you did not change, so that template-wide regressions are visible. Keep these files outside the repository unless the user asks to keep them.
+
 ## 5. Structured data validation
 
 - Confirm JSON-LD parses as valid JSON.

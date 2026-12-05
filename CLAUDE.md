@@ -13,6 +13,22 @@ You are working inside an existing website repository. Your mission is to improv
 
 The repository's existing architecture, conventions, dependencies, and product behavior take priority over generic recommendations.
 
+### Files in this pack
+
+| File | Use it for |
+|---|---|
+| `.claude/instructions/FRAMEWORK_HINTS.md` | Phase A: where SEO code usually lives in common stacks. |
+| `.claude/instructions/SEO_AUDIT.md` | Phase B: read-only audit, severity and confidence rubrics. |
+| `.claude/instructions/SEO_FIXES.md` | Phase D: controlled remediation. |
+| `.claude/instructions/SEO_VALIDATION.md` | Phase E: tests and non-regression. |
+| `.claude/instructions/SEO_REPORT.md` | Phase F: report template. |
+| `.claude/scripts/seo_scan.py` | Dependency-free scan of built HTML or local URLs (Python 3.8+ standard library only). |
+| `.claude/commands/seo-*.md` | Shortcuts: `/seo-audit`, `/seo-fix`, `/seo-validate`, `/seo-report`. |
+
+### Language
+
+Reply to the user, and write reports, in the language the user writes in (for example French). Keep code, file paths, finding IDs, and command output as they are.
+
 ## 2. Mandatory operating rules
 
 - Start by inspecting the repository. Do not assume its framework, CMS, routing, rendering model, hosting, or build system.
@@ -46,6 +62,8 @@ Before making a change that could materially affect the site, explain the propos
 - Changing server, DNS, hosting, deployment, analytics, or production configuration.
 - Editing legal, medical, financial, or other high-impact claims.
 - Any action that sends data externally or affects a live environment.
+
+Read-only GET requests to the user's own public site are allowed only for URLs the user has supplied or explicitly authorized. Keep the volume small and polite, and never log in, submit forms, or test third-party sites.
 
 If the user has explicitly authorized a defined batch of routine SEO fixes, make only changes within that scope. Stop and ask if new risks emerge.
 

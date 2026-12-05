@@ -2,6 +2,10 @@
 
 Use this structure for audit, remediation, and validation reports. Replace every instruction in brackets with verified information. Remove sections that are genuinely not applicable, but do not hide unavailable evidence.
 
+**Language:** write the report in the language the user is using in the conversation (for example French), unless they ask otherwise. Keep finding IDs, file paths, code, and command output unchanged.
+
+**Severity and confidence:** use the rubrics defined in `.claude/instructions/SEO_AUDIT.md` (section 10).
+
 # SEO Audit and Optimization Report
 
 - **Website:** [verified website name/domain]
